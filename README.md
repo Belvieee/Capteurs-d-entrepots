@@ -1,2 +1,132 @@
-# Capteurs-d-entrepots
-Projet Python en groupe sur le thème des capteurs d’entrepôt.
+# Capteurs d'entrepôt : températures internes et météo extérieure
+
+Projet de programmation Python (GENNEXE, M. Taalbi Rabah), sujet 2.
+
+## Ce que fait le programme
+
+Le fichier `2_releves_sites.csv` contient des relevés de température pris dans 8 entrepôts. Il est volontairement sale : lignes vides, doublons, valeurs illisibles ou aberrantes, espaces et casse incohérents, et deux unités mélangées (Celsius et Fahrenheit).
+
+Notre programme :
+
+1. lit le fichier et l'explore (forme, colonnes, types, valeurs manquantes) ;
+2. nettoie les données et compte les rejets par motif ;
+3. récupère la température extérieure de chaque site avec l'API Open-Meteo (archive météo) ;
+4. calcule l'écart entre la température intérieure et la température extérieure ;
+5. produit trois sorties : l'affichage console, `rapport.csv` et `rapport.json`.
+
+Le but est de répondre à une question : **quel site est le mieux isolé ?**
+
+## Organisation du code
+
+```
+projet/
+├── main.py                  point d'entrée : il appelle les modules dans l'ordre et affiche les résultats
+├── 2_releves_sites.csv      le fichier fourni
+├── requirements.txt
+├── README.md
+├── .gitignore
+└── traitement/
+    ├── __init__.py
+    ├── lecture.py           charger le CSV et l'explorer
+    ├── nettoyage.py         normaliser, nettoyer, valider, compter les rejets
+    ├── enrichissement.py    appels à l'API Open-Meteo
+    ├── analyse.py           calculs pandas et NumPy, classement
+    └── export.py            écriture de rapport.csv et rapport.json
+```
+
+Petit écart avec la structure proposée dans les consignes : nous avons séparé le nettoyage de la lecture, dans un fichier `nettoyage.py`. Nous sommes six dans le groupe et nous voulions que chacun ait son propre fichier de code. Chaque fonction fait une seule chose et renvoie son résultat. Les `print` se trouvent uniquement dans `main.py`.
+
+## Installation
+
+Il faut Python 3 et une connexion internet (pour l'API).
+
+```
+git clone <https://github.com/Belvieee/Capteurs-d-entrepots.git>
+cd <Capteurs-d-entrepots>
+python -m venv .venv
+```
+
+Activer l'environnement :
+
+- Windows : `.venv\Scripts\activate`
+- Mac ou Linux : `source .venv/bin/activate`
+
+Puis installer les bibliothèques :
+
+```
+pip install -r requirements.txt
+```
+
+## Lancement
+
+```
+python main.py
+```
+
+Le programme n'a besoin d'aucune modification préalable. Il affiche le bilan dans la console et crée `rapport.csv` et `rapport.json` à la racine du projet.
+
+## Nos choix de nettoyage
+
+**Ordre des tests.** L'ordre change les compteurs, donc nous l'avons décidé avant d'écrire le code :
+
+1. normalisation du texte (espaces retirés, casse homogène) ;
+2. champ obligatoire vide (`champ_vide`) ;
+3. valeur illisible, par exemple du texte à la place d'un nombre (`illisible`) ;
+4. conversion des Fahrenheit en Celsius ;
+5. valeur aberrante, hors de l'intervalle −20 à 60 °C (`aberrant`) ;
+6. doublon (`doublon`).
+
+**Conversion avant la plausibilité.** Un relevé en Fahrenheit est une mesure valide. Une fois converti il tombe dans la plage normale, alors que non converti il paraîtrait aberrant et serait écarté à tort. Nous convertissons donc avant de tester l'intervalle.
+
+**Doublons.** Une ligne est identifiée par le couple `site` + `horodatage`. Deux relevés du même site au même moment sont un doublon, même si les valeurs diffèrent. Nous retirons les espaces avant de chercher les doublons, sinon `"Entrepot Ouest "` et `"Entrepot Ouest"` seraient vus comme deux sites différents.
+
+## Appels à l'API
+
+L'API utilisée est `https://archive-api.open-meteo.com/v1/archive`, avec `temperature_2m_mean` en valeurs journalières.
+
+- Nous faisons **un seul appel par site distinct** (8 sites, donc 8 appels et non un par ligne). Les réponses sont rangées dans un dictionnaire.
+- La période demandée à l'API est celle couverte par les relevés du fichier.
+- La fonction d'appel renvoie un résultat ou `None`. Elle vérifie que `status_code == 200` avant d'utiliser `.json()`, utilise `timeout=5` et gère le cas où l'API répond sans donnée.
+- Chaque relevé est ensuite apparié à la température extérieure de son jour.
+
+## Résultats
+
+> À COMPLÉTER après avoir lancé `python main.py` sur la version finale.
+
+**Bilan du nettoyage**
+
+| Indicateur | Valeur |
+|---|---|
+| Lignes lues | ... |
+| Lignes retenues | ... |
+| Rejets : champ vide | ... |
+| Rejets : illisible | ... |
+| Rejets : aberrant | ... |
+| Rejets : doublon | ... |
+| Taux de rejet | ... % |
+| Appels API | ... |
+
+**Écart intérieur / extérieur par site**
+
+| Site | Écart moyen (°C) | Écart-type (°C) |
+|---|---|---|
+| ... | ... | ... |
+
+Corrélation entre températures intérieures et extérieures (`np.corrcoef`) : ...
+
+**Site le mieux isolé : ...**
+
+Justification : ... (donner un chiffre, par exemple l'écart-type ou la corrélation la plus faible, et expliquer en une ou deux phrases pourquoi cela signifie une meilleure isolation : un site bien isolé suit moins les variations de la température extérieure).
+
+## Répartition du travail
+
+| Membre | Fichier |
+|---|---|
+| Brian | `traitement/lecture.py` |
+| Ornis | `traitement/nettoyage.py` et `README.md` |
+| Maimouna | `traitement/enrichissement.py` |
+| Redha | `traitement/analyse.py` |
+| Yann | `traitement/export.py` |
+| Kenyone | `main.py`, `.gitignore` et `requirements.txt` |
+
+Chacun a travaillé dans sa propre branche, avec des commits réguliers. Le travail a ensuite été fusionné dans `main` par pull request.
