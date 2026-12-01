@@ -1,22 +1,22 @@
 # Fichier destiné à : Redha
-# Rôle : calculs pandas et NumPy, classement, site le mieux isolé.
-# Règle : ce fichier n'importe aucun autre fichier du projet.
 
 import pandas as pd
 import numpy as np
 
 
 def analyser(df):
-    """Reçoit : le DataFrame avec la colonne temp_exterieure.
-    Rend : (df_avec_ecart, resultats)
-    - df_avec_ecart : le même tableau avec la colonne ecart en plus
-      (ecart = temperature_c moins temp_exterieure)
-    - resultats : dictionnaire avec les clés
-      "ecart_moyen_par_site", "ecart_type_par_site", "correlation",
-      "classement_top5" (liste triée, 5 maximum), "site_mieux_isole"."""
-    pass
+    df = df.copy()
+    df["ecart"] = df["temperature_c"] - df["temp_exterieure"]
+
+    return df, {}
 
 
 if __name__ == "__main__":
-    # Teste ta partie ici avec ton propre petit exemple
-    pass
+    df_test = pd.DataFrame({
+        "site": ["Nord", "Sud", "Ouest"],
+        "temperature_c": [22, 25, 20],
+        "temp_exterieure": [12, 17, 15]
+    })
+
+    tableau, resultats = analyser(df_test)
+    print(tableau)
