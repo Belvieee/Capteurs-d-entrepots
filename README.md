@@ -34,7 +34,7 @@ projet/
     └── export.py            écriture de rapport.csv et rapport.json
 ```
 
-Petit écart avec la structure proposée dans les consignes : nous avons séparé le nettoyage de la lecture, dans un fichier `nettoyage.py`. Nous sommes six dans le groupe et nous voulions que chacun ait son propre fichier de code. Chaque fonction fait une seule chose et renvoie son résultat. Les `print` se trouvent uniquement dans `main.py`.
+Petit écart avec la structure proposée dans les consignes : nous avons séparé le nettoyage de la lecture, dans un fichier nettoyage.py. Nous sommes six dans le groupe et nous voulions que chacun ait son propre fichier de code. Chaque fonction renvoie son résultat au lieu de l'afficher, et les print se trouvent uniquement dans main.py. Dans nettoyage.py, la fonction nettoyer() enchaîne les étapes de nettoyage dans l'ordre décidé plus haut, car cet ordre détermine les compteurs de rejets. Nous l'avons gardée en un seul bloc pour que cet ordre reste lisible d'un seul coup d'œil. Seule la normalisation du texte (nettoyer_texte) est dans une fonction à part.
 
 ## Installation
 
