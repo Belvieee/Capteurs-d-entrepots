@@ -11,9 +11,19 @@ def analyser(df):
     # regrouper les sites et calculer les moyennes
     ecart_moyen = df.groupby("site")["ecart"].mean()
 
+    # Calcul de l'ecart-type des temperatures interieures par site
+    ecart_type = df.groupby("site")["temperature_c"].apply(np.std)
+
+    # Calcul des statistiques des temperatures interieures par site
+    statistiques = df.groupby("site")["temperature_c"].agg(
+        ["mean", "min", "max", "count"]
+    )
+
     # pour stocker les resultat dans un dictionaire
     resultats = {
-        "ecart_moyen_par_site": ecart_moyen.to_dict()
+        "ecart_type_par_site": ecart_type.to_dict() ,
+        "ecart_moyen_par_site": ecart_moyen.to_dict(),
+        "statistiques_par_site": statistiques.to_dict(orient="index")
     }
 
     return df, resultats
