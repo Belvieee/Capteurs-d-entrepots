@@ -4,17 +4,43 @@
 
 import pandas as pd
 
+# les colonnes du fichier brut
+COLONNES = ["site", "latitude", "longitude", "horodatage", "temperature", "unite"]
+
+
+def nettoyer_texte(df):
+    # je fais une copie pour ne pas modifier le tableau d'origine
+    df = df.copy()
+    for col in COLONNES:
+        # j'enlève les espaces au début et à la fin
+        df[col] = df[col].astype("string").str.strip()
+        # une case vide devient une vraie valeur manquante
+        df[col] = df[col].replace("", pd.NA)
+    # première lettre en majuscule pour le site
+    df["site"] = df["site"].str.title()
+    # l'unité en majuscule (c devient C, f devient F)
+    df["unite"] = df["unite"].str.upper()
+    return df
+
 
 def nettoyer(df_brut):
-    """Reçoit : le DataFrame brut (colonnes en texte).
-    Rend : (df_propre, rejets)
-    - df_propre : colonnes site, latitude, longitude, horodatage (datetime), temperature_c (nombre)
-    - rejets : {"champ_vide": n, "illisible": n, "aberrant": n, "doublon": n}
-    Ordre des tests : texte nettoyé, champ vide, illisible, conversion F vers C,
-    aberrant (hors -20 à 60 °C), doublon (site + horodatage)."""
-    pass
+    # compteurs de rejets (pour l'instant tous à 0)
+    rejets = {"champ_vide": 0, "illisible": 0, "aberrant": 0, "doublon": 0}
+    df = nettoyer_texte(df_brut)
+    return df, rejets
 
 
 if __name__ == "__main__":
-    # Teste ta partie ici avec ton propre petit exemple
-    pass
+    # petit test avec des données inventées
+    test = pd.DataFrame([
+        ["Entrepot Ouest", "47.2", "-1.5", "2026-03-01 11:00", "22.1", "C"],
+        ["  ENTREPOT SUD  ", "43.2", "5.3", "2026-03-24 00:00", "17.7", "C"],
+        ["", "", "", "", "", ""],
+        ["Depot Alpes", "45.1", "5.7", "2026-03-19 08:00", "inconnu", "C"],
+        ["Entrepot Nord", "50.6", "3.0", "2026-03-11 23:00", "72.7", "F"],
+        ["Depot Alpes", "45.1", "5.7", "2026-03-18 08:00", "1500", "C"],
+        ["Entrepot Ouest", "47.2", "-1.5", "2026-03-01 11:00", "22.1", "C"],
+    ], columns=COLONNES)
+    propre, rejets = nettoyer(test)
+    print(rejets)
+    print(propre)
