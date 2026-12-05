@@ -18,12 +18,17 @@ def analyser(df):
     statistiques = df.groupby("site")["temperature_c"].agg(
         ["mean", "min", "max", "count"]
     )
-
+    # Calcul de la correlation entre interieur et exterieur
+    correlation = np.corrcoef(
+        df["temperature_c"],
+        df["temp_exterieure"]
+    )[0, 1]
     # pour stocker les resultat dans un dictionaire
     resultats = {
         "ecart_type_par_site": ecart_type.to_dict() ,
         "ecart_moyen_par_site": ecart_moyen.to_dict(),
-        "statistiques_par_site": statistiques.to_dict(orient="index")
+        "statistiques_par_site": statistiques.to_dict(orient="index"),
+        "correlation": float(correlation)
     }
 
     return df, resultats
