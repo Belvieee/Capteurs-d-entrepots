@@ -23,12 +23,22 @@ def analyser(df):
         df["temperature_c"],
         df["temp_exterieure"]
     )[0, 1]
+    # trier les sites par ecart-type croissant
+    classement = ecart_type.sort_values()
+
+    # réecuperer les cinq meilleurs sites
+    classement_top5 = classement.head(5).index.tolist()
+
+    # recuperer le site ayant le plus faible ecart-type et si ya pas dd site alors yaura pas d'erreur
+    site_mieux_isole = classement.index[0] if not classement.empty else None
     # pour stocker les resultat dans un dictionaire
     resultats = {
         "ecart_type_par_site": ecart_type.to_dict() ,
         "ecart_moyen_par_site": ecart_moyen.to_dict(),
         "statistiques_par_site": statistiques.to_dict(orient="index"),
-        "correlation": float(correlation)
+        "correlation": float(correlation),
+        "classement_top5": classement_top5,
+        "site_mieux_isole": site_mieux_isole
     }
 
     return df, resultats
