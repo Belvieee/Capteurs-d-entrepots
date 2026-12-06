@@ -24,9 +24,17 @@ def nettoyer_texte(df):
 
 
 def nettoyer(df_brut):
-    # compteurs de rejets (pour l'instant tous à 0)
+    # compteurs de rejets
     rejets = {"champ_vide": 0, "illisible": 0, "aberrant": 0, "doublon": 0}
     df = nettoyer_texte(df_brut)
+
+    # champ vide : une ligne a au moins une case vide
+    masque_vide = df[COLONNES].isna().any(axis=1)
+    # je compte les lignes vides
+    rejets["champ_vide"] = int(masque_vide.sum())
+    # je garde seulement les lignes qui ne sont pas vides
+    df = df[~masque_vide].copy()
+
     return df, rejets
 
 
