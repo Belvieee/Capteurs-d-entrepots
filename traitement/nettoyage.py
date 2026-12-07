@@ -30,10 +30,27 @@ def nettoyer(df_brut):
 
     # champ vide : une ligne a au moins une case vide
     masque_vide = df[COLONNES].isna().any(axis=1)
-    # je compte les lignes vides
     rejets["champ_vide"] = int(masque_vide.sum())
-    # je garde seulement les lignes qui ne sont pas vides
     df = df[~masque_vide].copy()
+
+    # illisible : on essaie de convertir, si ça rate la case devient vide
+    # je remplace la virgule par un point (21,5 devient 21.5, c'est valide)
+    temperature = df["temperature"].str.replace(",", ".", regex=False)
+    df["latitude"] = pd.to_numeric(df["latitude"], errors="coerce")
+    df["longitude"] = pd.to_numeric(df["longitude"], errors="coerce")
+    df["temperature_c"] = pd.to_numeric(temperature, errors="coerce")
+    df["horodatage"] = pd.to_datetime(
+        df["horodatage"], format="%Y-%m-%d %H:%M", errors="coerce"
+    )
+    # les colonnes converties qui sont restées vides sont illisibles
+    nouvelles = ["latitude", "longitude", "horodatage", "temperature_c"]
+    masque_illisible = df[nouvelles].isna().any(axis=1)
+    rejets["illisible"] = int(masque_illisible.sum())
+    df = df[~masque_illisible].copy()
+
+    # les nombres en type float
+    for col in ["latitude", "longitude", "temperature_c"]:
+        df[col] = df[col].astype("float64")
 
     return df, rejets
 
