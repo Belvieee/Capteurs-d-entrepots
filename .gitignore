@@ -1,2 +1,6 @@
+# l'environnement virtuel
 .venv/
+
+# les fichiers créés par Python
 __pycache__/
+*.pyc
