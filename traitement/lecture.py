@@ -6,19 +6,15 @@ import pandas as pd
 
 
 def charger_csv(chemin):
-    """Reçoit : le chemin du fichier CSV (texte).
-    Rend : un DataFrame brut, toutes les colonnes lues en texte (dtype=str)."""
-    pass
-
-
-def explorer(df_brut):
-    """Reçoit : le DataFrame brut.
-    Rend : un dictionnaire avec les clés
-    "forme" (lignes, colonnes), "colonnes" (liste), "types" (colonne -> type),
-    "manquants" (colonne -> nombre de valeurs vides)."""
-    pass
+    # je lis le fichier avec toutes les colonnes en texte
+    # keep_default_na=False : pandas ne transforme pas N/A ou null en case vide
+    # comme ça Ornis pourra les compter comme illisibles
+    df_brut = pd.read_csv(chemin, dtype=str, keep_default_na=False)
+    return df_brut
 
 
 if __name__ == "__main__":
-    # Teste ta partie ici avec ton propre petit exemple
-    pass
+    # test avec le vrai fichier (à lancer depuis la racine du projet)
+    df = charger_csv("2_releves_sites.csv")
+    print(df.shape)
+    print(df.head())
