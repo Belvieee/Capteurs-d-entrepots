@@ -6,6 +6,9 @@ import pandas as pd
 
 # les colonnes du fichier brut
 COLONNES = ["site", "latitude", "longitude", "horodatage", "temperature", "unite"]
+# les limites de température possibles dans un entrepôt
+TEMP_MIN = -20
+TEMP_MAX = 60
 
 
 def nettoyer_texte(df):
@@ -59,6 +62,11 @@ def nettoyer(df_brut):
         (df.loc[masque_f, "temperature_c"] - 32) * 5 / 9
     ).round(1)
 
+    # aberrant : la température est en dehors de -20 à 60
+    masque_aberrant = ~df["temperature_c"].between(TEMP_MIN, TEMP_MAX)
+    rejets["aberrant"] = int(masque_aberrant.sum())
+    df = df[~masque_aberrant].copy()
+
     return df, rejets
 
 
@@ -75,5 +83,4 @@ if __name__ == "__main__":
     ], columns=COLONNES)
     propre, rejets = nettoyer(test)
     print(rejets)
-    # 72.7 F doit devenir 22.6 C
     print(propre)
