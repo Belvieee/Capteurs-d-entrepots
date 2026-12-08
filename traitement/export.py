@@ -28,7 +28,7 @@ if __name__ == "__main__":
     #je crée un petit tableau de test
     df_test = pd.DataFrame({
         "site": ["Entrepot_A", "Entrepot_B"],
-        "temperature_C": [22.5, 19.8],
+        "temperature_c": [22.5, 19.8],
         "temp_exterieure": [15.0, 12.5],
         "ecart": [7.5, 7.3]
     })
@@ -41,7 +41,7 @@ if __name__ == "__main__":
         "lignes_lues": 311,
         "lignes_retenues": 300,
         "rejets": {
-            "champs_vide": 3,
+            "champ_vide": 3,
             "illisible": 2,
             "aberrant": 4,
             "doublon": 2,
