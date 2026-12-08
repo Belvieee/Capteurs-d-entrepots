@@ -52,6 +52,13 @@ def nettoyer(df_brut):
     for col in ["latitude", "longitude", "temperature_c"]:
         df[col] = df[col].astype("float64")
 
+    # conversion F vers C (ce sont des mesures valides, pas des erreurs)
+    # je le fais avant de chercher les aberrants
+    masque_f = df["unite"] == "F"
+    df.loc[masque_f, "temperature_c"] = (
+        (df.loc[masque_f, "temperature_c"] - 32) * 5 / 9
+    ).round(1)
+
     return df, rejets
 
 
@@ -68,4 +75,5 @@ if __name__ == "__main__":
     ], columns=COLONNES)
     propre, rejets = nettoyer(test)
     print(rejets)
+    # 72.7 F doit devenir 22.6 C
     print(propre)
