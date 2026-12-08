@@ -80,4 +80,9 @@ def enrichir(df_propre):
  
 if __name__ == "__main__":
     # Teste ta partie ici avec ton propre petit exemple
-    pass
+     meteo = appeler_meteo(47.21, -1.55, "2026-03-01", "2026-03-05")
+     print(meteo)
+     
+     echec = appeler_meteo(999, -1.55, "2026-03-01", "2026-03-05")
+     print(echec)
+
