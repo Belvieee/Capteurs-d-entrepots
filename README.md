@@ -34,7 +34,7 @@ projet/
     └── export.py            écriture de rapport.csv et rapport.json
 ```
 
-Petit écart avec la structure proposée dans les consignes : nous avons séparé le nettoyage de la lecture, dans un fichier `nettoyage.py`. Nous sommes six dans le groupe et nous voulions que chacun ait son propre fichier de code. Chaque fonction fait une seule chose et renvoie son résultat. Les `print` se trouvent uniquement dans `main.py`.
+Petit écart avec la structure proposée dans les consignes : nous avons séparé le nettoyage de la lecture, dans un fichier nettoyage.py. Nous sommes six dans le groupe et nous voulions que chacun ait son propre fichier de code. Chaque fonction a un rôle précis et renvoie son résultat au lieu de l'afficher, et les print se trouvent uniquement dans main.py. Dans nettoyage.py, la fonction nettoyer() a un seul rôle : nettoyer les données. Ses étapes (retrait des espaces, champs vides, valeurs illisibles, conversion Fahrenheit vers Celsius, valeurs aberrantes, doublons) sont les parties de ce nettoyage. Elles sont écrites à la suite dans l'ordre décidé plus haut, car cet ordre détermine les compteurs de rejets et doit rester lisible d'un seul coup d'œil.
 
 ## Installation
 
