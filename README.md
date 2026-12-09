@@ -41,8 +41,8 @@ Petit écart avec la structure proposée dans les consignes : nous avons sépar�
 Il faut Python 3 et une connexion internet (pour l'API).
 
 ```
-git clone <https://github.com/Belvieee/Capteurs-d-entrepots.git>
-cd <Capteurs-d-entrepots>
+git clone https://github.com/Belvieee/Capteurs-d-entrepots.git
+cd Capteurs-d-entrepots
 python -m venv .venv
 ```
 
@@ -91,32 +91,37 @@ L'API utilisée est `https://archive-api.open-meteo.com/v1/archive`, avec `tempe
 
 ## Résultats
 
-> À COMPLÉTER après avoir lancé `python main.py` sur la version finale.
-
 **Bilan du nettoyage**
 
 | Indicateur | Valeur |
 |---|---|
-| Lignes lues | ... |
-| Lignes retenues | ... |
-| Rejets : champ vide | ... |
-| Rejets : illisible | ... |
-| Rejets : aberrant | ... |
-| Rejets : doublon | ... |
-| Taux de rejet | ... % |
-| Appels API | ... |
+| Lignes lues | 311 |
+| Lignes retenues | 285 |
+| Rejets : champ vide | 6 |
+| Rejets : illisible | 7 |
+| Rejets : aberrant | 3 |
+| Rejets : doublon | 10 |
+| Taux de rejet | 8,4 % |
+| Appels API | 8 |
 
 **Écart intérieur / extérieur par site**
 
 | Site | Écart moyen (°C) | Écart-type (°C) |
 |---|---|---|
-| ... | ... | ... |
+| Depot Alpes | 10,53 | 3,50 |
+| Depot Atlantique | 9,45 | 3,40 |
+| Entrepot Est | 12,71 | 3,36 |
+| Entrepot Nord | 10,88 | 3,90 |
+| Entrepot Ouest | 10,32 | 2,97 |
+| Entrepot Sud | 9,19 | 3,09 |
+| Plateforme Centre | 11,71 | 2,84 |
+| Plateforme Rhone | 12,10 | 3,03 |
 
-Corrélation entre températures intérieures et extérieures (`np.corrcoef`) : ...
+Corrélation entre températures intérieures et extérieures (`np.corrcoef`) : 0,09 sur l'ensemble des relevés. Elle est très faible : la température intérieure suit peu celle de l'extérieur, tous sites confondus.
 
-**Site le mieux isolé : ...**
+**Site le mieux isolé : Plateforme Centre**
 
-Justification : ... (donner un chiffre, par exemple l'écart-type ou la corrélation la plus faible, et expliquer en une ou deux phrases pourquoi cela signifie une meilleure isolation : un site bien isolé suit moins les variations de la température extérieure).
+Justification : Plateforme Centre a le plus petit écart-type de température intérieure, 2,84 °C, contre 3,90 °C pour Entrepot Nord, le moins stable. Sa température intérieure varie donc le moins, ce qui est ce que l'on attend d'un site bien isolé. Ce choix repose sur l'écart-type seul : la corrélation par site est faible partout (de −0,09 à 0,36), mais Plateforme Centre a la plus élevée des huit (0,36), donc un autre critère pourrait désigner un autre site.
 
 ## Répartition du travail
 
@@ -129,4 +134,4 @@ Justification : ... (donner un chiffre, par exemple l'écart-type ou la corréla
 | Yann | `traitement/export.py` |
 | Kenyone | `main.py`, `.gitignore` et `requirements.txt` |
 
-Chacun a travaillé dans sa propre branche, avec des commits réguliers. Le travail a ensuite été fusionné dans `main` par pull request.
+Chacun a travaillé dans sa propre branche, avec des commits réguliers. Le travail a ensuite été fusionné dans main avec git merge.
