@@ -49,7 +49,7 @@ def main():
         taux = 0
 
     # tous les print sont ici et nulle part ailleurs
-    print("===== EXPLORATION =====")
+    print("    EXPLORATION    ")
     print("Forme (lignes, colonnes) :", infos["forme"])
     print("Colonnes :", infos["colonnes"])
     print("Types :", infos["types"])
@@ -59,7 +59,7 @@ def main():
         print("Valeurs non numériques :", infos["non_numeriques"])
 
     print()
-    print("===== NETTOYAGE =====")
+    print("    NETTOYAGE    ")
     print("Lignes lues :", lignes_lues)
     print("Lignes retenues :", lignes_retenues)
     print("Rejets par motif :")
@@ -68,11 +68,11 @@ def main():
     print("Taux de rejet :", round(taux, 1), "%")
 
     print()
-    print("===== API =====")
+    print("    API    ")
     print("Appels API :", nb_appels)
 
     print()
-    print("===== ANALYSE =====")
+    print("    ANALYSE    ")
     print("Écart moyen par site :", resultats["ecart_moyen_par_site"])
     print("Écart-type par site :", resultats["ecart_type_par_site"])
     print("Corrélation :", resultats["correlation"])
