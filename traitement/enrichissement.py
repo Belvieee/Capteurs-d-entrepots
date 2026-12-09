@@ -68,7 +68,6 @@ def enrichir(df_propre):
     # je travaille sur une copie pour ne pas abîmer le tableau d'origine
     df = df_propre.copy()
 
-    # je garde seulement la date (AAAA-MM-JJ) pour l'apparier avec la météo du jour
     df["date_jour"] = pd.to_datetime(df["horodatage"]).dt.strftime("%Y-%m-%d")
 
     # ce dictionnaire garde la météo de chaque site : {site: météo}
@@ -85,6 +84,7 @@ def enrichir(df_propre):
         meteo_par_site[site] = appeler_meteo(latitude, longitude, date_debut, date_fin)
         # je compte l'appel que je viens de faire
         nb_appels += 1
+
     # maintenant je regarde chaque relevé, ligne par ligne
     # pour trouver la température extérieure de son site et de son jour
     temperatures = []
@@ -95,16 +95,15 @@ def enrichir(df_propre):
         else:
             temperatures.append(meteo.get(date))
 
-    # to_numeric change les None en NaN, même si tous les appels ont échoué
-    # comme ça analyse.py ne plante pas
+    # to_numeric change les None en NaN, même si tous les appels ont échoué comme ça analyse.py ne plante pas
     df["temp_exterieure"] = pd.to_numeric(temperatures, errors="coerce")
-    # je supprime la colonne temporaire
+    
     df = df.drop(columns=["date_jour"])
 
     return df, nb_appels
     
 if __name__ == "__main__":
-    # Je teste la fonction enrichir avec un petit exemple
+    # Je teste la fonction enrichir des exemples
     exemple = pd.DataFrame({
         "site": ["entrepot ouest", "entrepot ouest", "entrepot nord"],
         "latitude": [47.2184, 47.2184, 48.8566],
