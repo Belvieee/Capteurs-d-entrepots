@@ -6,6 +6,8 @@ import pandas as pd
 
 # les colonnes du fichier brut
 COLONNES = ["site", "latitude", "longitude", "horodatage", "temperature", "unite"]
+# les colonnes qu'on garde à la fin
+COLONNES_PROPRES = ["site", "latitude", "longitude", "horodatage", "temperature_c"]
 # les limites de température possibles dans un entrepôt
 TEMP_MIN = -20
 TEMP_MAX = 60
@@ -27,7 +29,8 @@ def nettoyer_texte(df):
 
 
 def nettoyer(df_brut):
-    # compteurs de rejets
+    # cette fonction nettoie le tableau et compte les rejets
+    # l'ordre : texte, champ vide, illisible, F vers C, aberrant, doublon
     rejets = {"champ_vide": 0, "illisible": 0, "aberrant": 0, "doublon": 0}
     df = nettoyer_texte(df_brut)
 
@@ -67,6 +70,14 @@ def nettoyer(df_brut):
     rejets["aberrant"] = int(masque_aberrant.sum())
     df = df[~masque_aberrant].copy()
 
+    # doublon : même site à la même heure, même si la valeur est différente
+    # je garde la première ligne et je rejette les suivantes
+    masque_doublon = df.duplicated(subset=["site", "horodatage"], keep="first")
+    rejets["doublon"] = int(masque_doublon.sum())
+    df = df[~masque_doublon].copy()
+
+    # je garde seulement les colonnes propres et je refais les numéros de ligne
+    df = df[COLONNES_PROPRES].reset_index(drop=True)
     return df, rejets
 
 
@@ -82,5 +93,7 @@ if __name__ == "__main__":
         ["Entrepot Ouest", "47.2", "-1.5", "2026-03-01 11:00", "22.1", "C"],
     ], columns=COLONNES)
     propre, rejets = nettoyer(test)
+    # attendu : 1 champ_vide, 1 illisible, 1 aberrant, 1 doublon
     print(rejets)
+    # attendu : 3 lignes
     print(propre)
