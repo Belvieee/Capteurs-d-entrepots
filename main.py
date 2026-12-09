@@ -76,6 +76,8 @@ def main():
     print("Écart moyen par site :", resultats["ecart_moyen_par_site"])
     print("Écart-type par site :", resultats["ecart_type_par_site"])
     print("Corrélation :", resultats["correlation"])
+    # corrélation de chaque site (plus elle est proche de 0, plus le site est isolé)
+    print("Corrélation par site :", resultats["correlation_par_site"])
     print("Classement (top 5) :")
     for rang, ligne in enumerate(resultats["classement_top5"], start=1):
         print(" ", rang, ":", ligne)
