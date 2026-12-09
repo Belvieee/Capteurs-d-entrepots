@@ -87,10 +87,15 @@ def enrichir(df_propre):
     return df, nb_appels
     
 if __name__ == "__main__":
-     # Teste ta partie ici avec ton propre petit exemple
-     meteo = appeler_meteo(47.21, -1.55, "2026-03-01", "2026-03-05")
-     print(meteo)
-
-     echec = appeler_meteo(999, -1.55, "2026-03-01", "2026-03-05")
-     print(echec)
+     # Je teste la fonction enrichir avec un petit exemple
+     exemple = pd.DataFrame({
+        "site": ["entrepot ouest", "entrepot ouest", "entrepot nord"],
+        "latitude": [47.2184, 47.2184, 48.8566],
+        "longitude": [-1.5536, -1.5536, 2.3522],
+        "horodatage": ["2026-03-01 11:00", "2026-03-02 15:00", "2026-03-01 09:00"],
+        "temperature_c": [22.1, 21.5, 19.0],
+    })
+resultat, appels = enrichir(exemple)
+print(resultat)
+print("Appels API :", appels)
 
