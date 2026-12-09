@@ -1,0 +1,103 @@
+{
+    "source": "2_releves_sites.csv",
+    "lignes_lues": 311,
+    "lignes_retenues": 285,
+    "rejets": {
+        "champ_vide": 6,
+        "illisible": 7,
+        "aberrant": 3,
+        "doublon": 10
+    },
+    "appels_api": 8,
+    "resultats": {
+        "ecart_type_par_site": {
+            "Depot Alpes": 3.4997200125445724,
+            "Depot Atlantique": 3.396833297984113,
+            "Entrepot Est": 3.361496670226758,
+            "Entrepot Nord": 3.8986663885712254,
+            "Entrepot Ouest": 2.9679303457443345,
+            "Entrepot Sud": 3.085303424660567,
+            "Plateforme Centre": 2.842563154840398,
+            "Plateforme Rhone": 3.0344475445831067
+        },
+        "ecart_moyen_par_site": {
+            "Depot Alpes": 10.528947368421052,
+            "Depot Atlantique": 9.450000000000001,
+            "Entrepot Est": 12.707142857142859,
+            "Entrepot Nord": 10.884375,
+            "Entrepot Ouest": 10.322727272727272,
+            "Entrepot Sud": 9.18888888888889,
+            "Plateforme Centre": 11.706060606060607,
+            "Plateforme Rhone": 12.095454545454546
+        },
+        "statistiques_par_site": {
+            "Depot Alpes": {
+                "mean": 19.76578947368421,
+                "min": 14.2,
+                "max": 25.9,
+                "count": 38
+            },
+            "Depot Atlantique": {
+                "mean": 20.66842105263158,
+                "min": 14.5,
+                "max": 25.8,
+                "count": 38
+            },
+            "Entrepot Est": {
+                "mean": 20.47142857142857,
+                "min": 14.1,
+                "max": 25.5,
+                "count": 42
+            },
+            "Entrepot Nord": {
+                "mean": 20.290625,
+                "min": 14.1,
+                "max": 25.7,
+                "count": 32
+            },
+            "Entrepot Ouest": {
+                "mean": 20.71590909090909,
+                "min": 14.3,
+                "max": 25.5,
+                "count": 44
+            },
+            "Entrepot Sud": {
+                "mean": 20.875,
+                "min": 14.3,
+                "max": 25.3,
+                "count": 36
+            },
+            "Plateforme Centre": {
+                "mean": 20.827272727272724,
+                "min": 15.3,
+                "max": 25.9,
+                "count": 33
+            },
+            "Plateforme Rhone": {
+                "mean": 20.15909090909091,
+                "min": 15.7,
+                "max": 25.7,
+                "count": 22
+            }
+        },
+        "correlation": 0.08972599165606966,
+        "correlation_par_site": {
+            "Depot Alpes": -0.08958646007431734,
+            "Depot Atlantique": 0.04098899769513187,
+            "Entrepot Est": -0.003216970398695339,
+            "Entrepot Nord": 0.13491644449081416,
+            "Entrepot Ouest": 0.11580684173427779,
+            "Entrepot Sud": 0.02735202542321599,
+            "Plateforme Centre": 0.36025975685499906,
+            "Plateforme Rhone": 0.2380058745038589
+        },
+        "classement_top5": [
+            "Plateforme Centre",
+            "Entrepot Ouest",
+            "Plateforme Rhone",
+            "Entrepot Sud",
+            "Entrepot Est"
+        ],
+        "site_mieux_isole": "Plateforme Centre"
+    }
+}
