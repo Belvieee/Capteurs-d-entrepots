@@ -103,7 +103,8 @@ def enrichir(df_propre):
     return df, nb_appels
     
 if __name__ == "__main__":
-    # Je teste la fonction enrichir des exemples
+    # Je teste la fonction enrichir avec des exemples
+    # Test 1 : enrichir() avec 3 lignes et 2 sites (dates en texte)
     exemple = pd.DataFrame({
         "site": ["entrepot ouest", "entrepot ouest", "entrepot nord"],
         "latitude": [47.2184, 47.2184, 48.8566],
@@ -112,10 +113,11 @@ if __name__ == "__main__":
         "temperature_c": [22.1, 21.5, 19.0],
     })
     resultat, appels = enrichir(exemple)
+    print("Test 1 :")
     print(resultat)
     print("Appels API :", appels)
 
-    # test de enrichir avec 3 lignes et 2 sites
+    # Test 2 : enrichir() avec 3 lignes et 2 sites (dates en datetime)
     df_test = pd.DataFrame({
         "site": ["Entrepot Ouest", "Entrepot Ouest", "Depot Alpes"],
         "latitude": [47.2184, 47.2184, 45.1885],
@@ -124,5 +126,6 @@ if __name__ == "__main__":
         "temperature_c": [22.1, 20.7, 16.7],
     })
     resultat, nb = enrichir(df_test)
+    print("Test 2 :")
     print(resultat)
     print(nb)
